@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10110f" />
+    <title>Loop Dept. — Drum Machine</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="machine-shell">
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="Loop Dept. home"><span class="wordmark-icon" aria-hidden="true">◉</span> LOOP DEPT.</a>
+        <span class="topbar-note"><span class="status-dot"></span> YOUR BROWSER, YOUR BEAT</span>
+        <button class="help-button" type="button" aria-label="About this drum machine" title="Toggle playback with the space bar">?</button>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">BEAT MAKER <span>NO. 001</span></p>
+          <h1 id="page-title">Make a little <span>noise.</span></h1>
+          <p class="subtitle">A pocket-sized drum machine for whatever you're feeling.</p>
+        </div>
+        <div class="live-badge"><span class="live-dot"></span><span id="playback-status">READY WHEN YOU ARE</span></div>
+      </section>
+
+      <section class="studio-panel" aria-label="Drum machine">
+        <div class="transport">
+          <div class="transport-actions">
+            <button class="play-button" id="play-button" type="button" aria-label="Play">
+              <span class="play-icon" aria-hidden="true"></span>
+              <span class="button-label">PLAY</span>
+            </button>
+            <button class="icon-button" id="clear-button" type="button" aria-label="Clear pattern" title="Clear pattern">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg>
+            </button>
+            <span class="transport-divider"></span>
+            <div class="pattern-picker">
+              <label for="pattern-select">PATTERN</label>
+              <select id="pattern-select">
+                <option value="starter">The Starter</option>
+                <option value="four">Four on the floor</option>
+                <option value="half">Half-time</option>
+                <option value="break">Break it up</option>
+              </select>
+            </div>
+          </div>
+          <div class="tempo-control">
+            <label for="tempo-range">TEMPO</label>
+            <input id="tempo-range" type="range" min="60" max="180" value="112" aria-label="Tempo in beats per minute" />
+            <output id="tempo-output" for="tempo-range">112 <span>BPM</span></output>
+          </div>
+        </div>
+
+        <div class="sequence-wrap">
+          <div class="step-ruler" aria-hidden="true">
+            <span class="track-spacer">SOUND</span>
+            <div class="step-numbers" id="step-numbers"></div>
+          </div>
+          <div class="sequencer" id="sequencer" role="group" aria-label="16-step drum sequencer"></div>
+        </div>
+
+        <div class="panel-footer">
+          <span><kbd>SPACE</kbd> PLAY / PAUSE</span>
+          <span><i class="legend-dot"></i> CLICK A PAD TO BUILD YOUR BEAT</span>
+          <button id="random-button" type="button" class="random-button"><span aria-hidden="true">✳</span> SURPRISE ME</button>
+        </div>
+      </section>
+
+      <section class="under-panel" aria-label="Machine details">
+        <div class="tip-card"><span class="tip-icon" aria-hidden="true">✳</span><p><strong>Make it yours.</strong> Tap any square to add or remove a hit. Try a few patterns and see what sticks.</p></div>
+        <div class="machine-mark"><span>LD—001</span><span>16 STEPS · 4 SOUNDS · INFINITE POSSIBILITIES</span></div>
+      </section>
+
+      <footer class="footer"><span>MADE FOR THE MOMENT BETWEEN IDEAS.</span><span>TURN IT UP <span class="footer-spark">↗</span></span></footer>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
